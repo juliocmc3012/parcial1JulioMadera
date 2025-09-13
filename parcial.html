@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcial - Grupos de Investigación</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4 bg-light">
+  <h1 class="mb-4 text-center text-primary">Gestión de Grupos de Investigación</h1>
+
+  <!-- Botón para ver los grupos -->
+  <button id="btnCargar" class="btn btn-info mb-3">Ver Grupos</button>
+  <ul id="listaGrupos" class="list-group mb-4"></ul>
+
+  <!-- Formulario de docente -->
+  <h2 class="text-success">Registrar Docente</h2>
+  <form id="formDocente" class="mb-4">
+    <input type="text" class="form-control mb-2" name="nombre" placeholder="Nombre docente" required>
+    <input type="text" class="form-control mb-2" name="formacion" placeholder="Formación académica" required>
+    <input type="text" class="form-control mb-2" name="horario" placeholder="Horario de atención" required>
+    <select class="form-control mb-2" name="grupo">
+      <option value="COMBA I+D">COMBA I+D</option>
+      <option value="GIEIAM">GIEIAM</option>
+    </select>
+    <button type="submit" class="btn btn-success">Registrar</button>
+  </form>
+
+  <!-- Formulario de estudiante -->
+  <h2 class="text-primary">Vincular Estudiante a Semillero</h2>
+  <form id="formEstudiante" class="mb-4">
+    <input type="text" class="form-control mb-2" name="nombre" placeholder="Nombre estudiante" required>
+    <input type="text" class="form-control mb-2" name="codigo" placeholder="Código" required>
+    <input type="text" class="form-control mb-2" name="carrera" placeholder="Carrera" required>
+    <select class="form-control mb-2" name="semillero">
+      <option value="Semillero COMBA">Semillero COMBA</option>
+      <option value="Semillero INFORMA">Semillero INFORMA</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Vincular</button>
+  </form>
+
+  <!-- Formulario actividad -->
+  <h2 class="text-danger">Agregar Actividad</h2>
+  <form id="formActividad" class="mb-4">
+    <input type="text" class="form-control mb-2" name="tipo" placeholder="Tipo de actividad (ej: taller)" required>
+    <input type="date" class="form-control mb-2" name="fecha" required>
+    <input type="time" class="form-control mb-2" name="hora" required>
+    <input type="number" class="form-control mb-2" name="limite" placeholder="Límite de asistentes" required>
+    <textarea class="form-control mb-2" name="resumen" placeholder="Resumen de la actividad" required></textarea>
+    <button type="submit" class="btn btn-danger">Agregar</button>
+  </form>
+
+  <script>
+    const lista = document.getElementById("listaGrupos");
+    const btnCargar = document.getElementById("btnCargar");
+    const formDocente = document.getElementById("formDocente");
+    const formEstudiante = document.getElementById("formEstudiante");
+    const formActividad = document.getElementById("formActividad");
+
+    // Aquí cargo los grupos, como si fuera con fetch pero usando datos de prueba
+    btnCargar.addEventListener("click", async () => {
+      const grupos = [
+        { nombre: "COMBA I+D", director: "Dr. Juan Pérez", objetivo: "Investigación en informática y desarrollo" },
+        { nombre: "GIEIAM", director: "Dra. María Gómez", objetivo: "Estudios ambientales e ingeniería aplicada" }
+      ];
+      lista.innerHTML = "";
+      grupos.forEach(g => {
+        let li = document.createElement("li");
+        li.className = "list-group-item";
+        li.textContent = `${g.nombre} - Director: ${g.director} - Objetivo: ${g.objetivo}`;
+        lista.appendChild(li);
+      });
+    });
+
+    // Guardar docente (POST de prueba)
+    formDocente.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let datos = Object.fromEntries(new FormData(formDocente));
+      let resp = await fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        body: JSON.stringify(datos),
+        headers: { "Content-Type": "application/json" }
+      });
+      let data = await resp.json();
+      alert("Docente registrado: " + JSON.stringify(data));
+    });
+
+    // Guardar estudiante (POST de prueba)
+    formEstudiante.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let datos = Object.fromEntries(new FormData(formEstudiante));
+      let resp = await fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        body: JSON.stringify(datos),
+        headers: { "Content-Type": "application/json" }
+      });
+      let data = await resp.json();
+      alert("Estudiante vinculado: " + JSON.stringify(data));
+    });
+
+    // Guardar actividad (POST de prueba)
+    formActividad.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let datos = Object.fromEntries(new FormData(formActividad));
+      let resp = await fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        body: JSON.stringify(datos),
+        headers: { "Content-Type": "application/json" }
+      });
+      let data = await resp.json();
+      alert("Actividad agregada: " + JSON.stringify(data));
+    });
+  </script>
+</body>
+</html>
